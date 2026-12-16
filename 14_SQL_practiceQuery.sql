@@ -1,4 +1,4 @@
---Find the customer with last name 'JOHNSON' and who all are homeowner 'Y'
+--Find the customers with last name 'JOHNSON' and who all are homeowner 'Y'
 --Expected o/p : customer_id, firstname, lastname and homeowner are in the exact same sequence.
 --               The o/p should be sorted by customer_id in ascending order.
 SELECT
