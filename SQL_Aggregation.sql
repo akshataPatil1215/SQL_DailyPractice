@@ -50,6 +50,7 @@ FROM customers
 GROUP BY 1
 ORDER BY 1 ASC;
 
+
 /* 6.Determine the number of restuarants in each price range that allow smoking.
 Expected o/p : price, count the number of restuarants as num_restuarants are in the exact same sequence.*/
 
@@ -70,6 +71,7 @@ FROM restaurant_cuisines
 GROUP BY 1
 ORDER BY 1 ASC;
 
+
 /* 8.How many restuarants are there in total across cities?
 Expected o/p : city and number of restuarants as num_restuarants are in the exact same sequence.
                 The o/p should be sorted by city in ascending order.*/
@@ -79,6 +81,7 @@ city, COUNT(restaurant_id) AS total_number_restaurants
 FROM restaurants
 GROUP BY 1
 ORDER BY 1 ASC;
+
 
 /* 9.Count the number of restuarants in each price range in Ciudad Victoria city
 Expected o/p : city, price and restuarant_count are in the exact same sequence.*/
@@ -277,7 +280,6 @@ GROUP BY 1
 ORDER BY 1 ASC;
 
 
-
 /* 27.Find the total numebr customers who are smokers and have a medium budget.
 Expected o/p : Count the number of customers.*/
 
@@ -301,8 +303,67 @@ Expected o/p : The city and count of customers are in the exact same sequence.
                 The o/p should be sorted by city in ascending order.*/
 
 SELECT
-city, COUNT(restaurant_id) AS restaurant_count  
-FROM restaurants
-WHERE franchise = 'Yes'
+city, COUNT(consumer_id) AS customer_count  
+FROM customers
+WHERE drink_level = 'Casual Drinker'
 GROUP BY 1
 ORDER BY 1 ASC;
+
+
+/* 30. Which restaurant have an avaerage overall rating above 2?
+Expected o/p : restaurant_id and average of overall rating as avg_overall_rating in the exact same sequence.
+                The o/p should be sorted by avg_overall_rating in ascending order.*/
+
+SELECT
+restaurant_id, AVG(overall_rating) AS avg_overall_rating  
+FROM ratings
+GROUP BY 1 
+HAVING AVG(overall_rating) > 2
+ORDER BY 2 ASC;
+
+
+/* 31.Determine the total number of restaurants whith a food rating equal to 5.
+Expected o/p :Number of restaurants.*/
+
+SELECT
+COUNT(restaurant_id) AS total_restaurants
+FROM ratings
+WHERE food_rating = 5;
+
+
+/* 32.Determine the total number of restaurants whith an overall rating between 3 and 4.
+Expected o/p :Number of restaurants.*/
+
+SELECT
+COUNT(restaurant_id) AS total_restaurants
+FROM ratings
+WHERE overall_rating between 3 and 4;
+
+
+/* 33.Count the total number of consumers who use Public transportaion.
+Expected o/p : Count of consumer_id as public_transport_users.*/
+
+SELECT
+COUNT(consumer_id) AS public_transport_user
+FROM customers
+WHERE transportaion_method between 3 and 4;
+
+
+/* 34. Find the restaurant with the lowest average food rating.
+Expected o/p : restaurant_id and average of food rating as avg_food_rating in the exact same sequence.*/
+
+SELECT
+restaurant_id, AVG(food_rating) AS avg_food_rating  
+FROM ratings
+GROUP BY 1 
+ORDER BY 2 ASC
+LIMIT 1;
+
+
+/* 33.What is the total number of customers from each state.
+Expected o/p : state and total number of customers as total_cutsomtomers are in the exact same sequence.*/
+
+SELECT
+state, COUNT(consumer_id) AS total_customers
+FROM customers
+GROUP BY 1;
