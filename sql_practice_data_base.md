@@ -8,6 +8,3 @@
 <img width="1347" height="491" alt="sales" src="https://github.com/user-attachments/assets/c81f03e1-a5c9-4cd5-acde-354afcb13c29" />
 <img width="1230" height="506" alt="Subcategories" src="https://github.com/user-attachments/assets/f9df9baf-e858-415b-97e7-ff40a18f12ab" />
 <img width="1229" height="491" alt="territory" src="https://github.com/user-attachments/assets/d8409dfb-6532-46c2-9e7a-7af3c48b6b42" />
-
-
-
