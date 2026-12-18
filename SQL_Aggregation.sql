@@ -360,7 +360,7 @@ ORDER BY 2 ASC
 LIMIT 1;
 
 
-/* 33.What is the total number of customers from each state.
+/* 35.What is the total number of customers from each state.
 Expected o/p : state and total number of customers as total_cutsomtomers are in the exact same sequence.*/
 
 SELECT
